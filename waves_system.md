@@ -26,7 +26,7 @@ Sistema de progressão configurado via JSON. Cada wave é uma entrada independen
 |---|---|---|
 | `id` | number | Número da wave (exibido na HUD) |
 | `enemies` | array | Lista de grupos de inimigos |
-| `type` | string | `weak`, `strong`, `fat`, `chair`, `boss_son`, `boss_coach`, `boss_popo` |
+| `type` | string | `weak`, `strong`, `fat`, `chair`, `boss_son`, `boss_coach`, `boss_coco` |
 | `count` | number | Quantidade desse tipo |
 | `entry` | string | `left`, `right`, `both` — lado de entrada na arena |
 | `spawnInterval` | number | Segundos entre cada inimigo entrar (evita spawn em massa) |
@@ -45,10 +45,10 @@ Sistema de progressão configurado via JSON. Cada wave é uma entrada independen
 | 6 | 6 fracos + 2 fortões | Dificuldade aumenta |
 | 7 | 5 fracos + 1 gordão + 1 fortão | Combinação de tipos |
 | 8 | 4 fracos + 2 cadeiras + 1 gordão | Alta pressão |
-| 9 | **Mini-boss**: Filho do Popó + 3 fracos | Primeiro chefão |
+| 9 | **Mini-boss**: Filho do Cocó + 3 fracos | Primeiro chefão |
 | 10 | 6 fracos + 2 fortões + 1 gordão | Wave de transição intensa |
 | 11 | **Boss**: Treinador + 2 fracos | Penúltima fase |
-| 12 | **Boss final**: Popó | Enfrentamento principal |
+| 12 | **Boss final**: Cocó | Enfrentamento principal |
 
 Total: 12 waves.
 

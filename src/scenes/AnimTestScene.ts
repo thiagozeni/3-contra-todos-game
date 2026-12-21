@@ -128,7 +128,7 @@ const CHAR_DEFS: CharDef[] = [
     },
   },
   {
-    key: 'son', label: 'Popo Son', scaleH: 1.0,
+    key: 'son', label: 'Filho do Cocó', scaleH: 1.0,
     anims: {
       idle:      { sheet: 'son-idle-sheet',      start: 0, end: 24, fps: 10 },
       walk:      { sheet: 'son-walk-sheet',      start: 0, end: 35, fps: 14 },
@@ -139,7 +139,7 @@ const CHAR_DEFS: CharDef[] = [
     },
   },
   {
-    key: 'coach', label: 'Popo Coach', scaleH: 1.0,
+    key: 'coach', label: 'Treinador', scaleH: 1.0,
     anims: {
       idle:      { sheet: 'coach-idle-sheet',      start: 0, end: 35, fps: 10 },
       walk:      { sheet: 'coach-walk-sheet',      start: 0, end: 35, fps: 14 },

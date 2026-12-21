@@ -99,7 +99,7 @@ Estados de comportamento:
 
 ## Chefões
 
-### Popó — Acelino Freitas
+### Cocó (personagem fictício)
 
 Aparece na Wave 5 (ou wave final configurada no JSON).
 
@@ -114,11 +114,11 @@ Aparece na Wave 5 (ou wave final configurada no JSON).
 
 Fase 2 (vida < 100): velocidade sobe para 95 px/s, ataques encadeados em dupla.
 
-Sprite: `popo.png`
+Sprite: `boss-final-antigo.png`
 
 ---
 
-### Filho do Popó
+### Filho do Cocó
 
 Aparece como mini-boss em wave intermediária.
 
@@ -130,13 +130,13 @@ Aparece como mini-boss em wave intermediária.
 | Dano ao Wand | 20 |
 | Comportamento especial | Alta mobilidade — esquiva de volta ao ser atingido (recua 80 px) |
 
-Sprite: `popo-son.png`
+Sprite: `boss-filho.png`
 
 ---
 
-### Treinador (Popo-Coach)
+### Treinador
 
-Chefão tanque. Aparece na wave anterior ao Popó.
+Chefão tanque. Aparece na wave anterior ao Cocó.
 
 | Atributo | Valor |
 |---|---|
@@ -146,4 +146,4 @@ Chefão tanque. Aparece na wave anterior ao Popó.
 | Dano ao Wand | 35 |
 | Comportamento especial | Pode agarrar o jogador e imobilizá-lo por 1.5 s (QTE para escapar) |
 
-Sprite: `popo-coach.png`
+Sprite: `boss-treinador.png`
