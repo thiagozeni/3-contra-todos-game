@@ -175,8 +175,8 @@ Boss enemies appear in specific waves.
 
 Examples:
 
-Popó  
-Popó's son  
+Cocó  
+Cocó's son  
 Trainer
 
 Bosses have:

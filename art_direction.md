@@ -35,9 +35,9 @@ O cenário de fundo usa uma abordagem mista: fotorrealista na sua base (arena SH
 | `personagens/dida.png` | Dida | Jogável |
 | `personagens/thor.png` | Thor | Jogável |
 | `personagens/wand.png` | Wanderlei Silva | Protegido |
-| `personagens/popo.png` | Popó | Boss final |
-| `personagens/popo-son.png` | Filho do Popó | Mini-boss |
-| `personagens/popo-coach.png` | Treinador do Popó | Boss intermediário |
+| `personagens/boss-final-antigo.png` | Cocó | Boss final |
+| `personagens/boss-filho.png` | Filho do Cocó | Mini-boss |
+| `personagens/boss-treinador.png` | Treinador | Boss intermediário |
 | `personagens/judge.png` | Árbitro | NPC / Game Over |
 | `personagens/family.png` | Família (3 pessoas) | NPC / tela de intro |
 | `personagens/bad-guy-1.png` | Capanga variante 1 | Inimigo |
@@ -87,7 +87,7 @@ Canvas de referência por sprite: **128 × 128 px**
 | Knockdown | 5 |
 | Get Up | 4 |
 
-### Chefões (Popó, Filho, Treinador)
+### Chefões (Cocó, Filho, Treinador)
 
 Mesmas animações dos jogáveis, com adição de:
 
