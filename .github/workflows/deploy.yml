@@ -41,6 +41,19 @@ jobs:
           mkdir -p dist/v2
           rsync -a --exclude .git v3-pub/ dist/v2/
 
+      # ── / → hotsite novo, já montado, no branch hotsite-publicado ──
+      # Troca só a página inicial; as demais páginas, /demo e /v2 continuam.
+      # Para voltar à página antiga (landing/index.html), reverta este commit.
+      - uses: actions/checkout@v4
+        with:
+          ref: hotsite-publicado
+          path: hot-pub
+      - name: Copia o hotsite para a raiz
+        run: |
+          test -f hot-pub/index.html
+          rsync -a --exclude .git hot-pub/ dist/
+          test -f dist/CNAME && test -f dist/v2/index.html && test -f dist/demo/index.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
