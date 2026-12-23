@@ -1,0 +1,378 @@
+/* Hotsite do 3 Contra Todos. Tokens, placa, grito e etiqueta em ../base.css; regras em docs/divulgacao.md. */
+:root { --u: 1px; --hud: 56px; }
+html { background: var(--tinta); scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--f-placa); font-weight: 700; font-size: 20px; line-height: 1.25; color: var(--papel); background: var(--tinta);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- a barra do topo: o aquecimento do Wand (é o HUD do jogo, não um menu) ---------- */
+.hud { position: fixed; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px;
+  padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left)); pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.aquece { --placa-forma: var(--torto-b); flex: 1; min-width: 0; max-width: 430px; display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 8px; }
+.ficha { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--verde); border: 3px solid var(--tinta); outline: 2px solid var(--papel); outline-offset: -5px; overflow: hidden; }
+.ficha img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 140ms var(--c-assenta); }
+.ficha .pit { opacity: 0; }
+.aquece .meio { flex: 1; min-width: 0; }
+.aquece .linha { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; text-transform: uppercase; }
+.aquece .rot { font-weight: 800; font-size: 13px; letter-spacing: .1em; white-space: nowrap; }
+.aquece .num { font-family: var(--f-cartaz); font-weight: 400; font-size: 22px; line-height: 1; letter-spacing: .02em; }
+.aquece .mais { font-weight: 800; font-size: 14px; color: var(--verde-luz); margin-right: 5px; opacity: 0; }
+.aquece .mais.sobe { animation: mais 900ms var(--c-assenta) both; }
+@keyframes mais { 0% { opacity: 0; transform: translateY(8px) scale(.7); } 18% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+.barra { position: relative; height: 14px; margin-top: 4px; background: var(--tinta-2); overflow: hidden; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+.barra i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--v, 0)); background: var(--verde); transition: transform 140ms var(--c-assenta); }
+.barra b { position: absolute; inset: 0 -40px 0 0; background: repeating-linear-gradient(115deg, transparent 0 9px, var(--verde-2) 9px 16px); clip-path: inset(0 calc(100% - var(--v, 0) * 100% + 40px * var(--v, 0)) 0 0); animation: listra 700ms linear infinite; }
+@keyframes listra { to { transform: translateX(-17.66px); } }
+.interrompido .barra b { animation-play-state: paused; }
+.interrompido .rot { color: var(--vermelho); }
+.louco .aquece { --placa-fundo: var(--fogo); color: var(--tinta); }
+.louco .ficha { background: var(--fogo); } .louco .ficha .pit { opacity: 1; } .louco .ficha .wand { opacity: 0; }
+.louco .barra i { background: var(--tinta); } .louco .barra b { display: none; }
+.hud .jogar { --placa-fundo: var(--amarelo); --placa-forma: var(--torto-c); margin-left: auto; min-height: 48px; padding: 0 18px; display: inline-flex; align-items: center;
+  font-family: var(--f-cartaz); font-weight: 400; font-size: 20px; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; color: var(--tinta);
+  transition: translate 70ms var(--c-assenta); }
+.hud .jogar:active { translate: 2px 2px; }
+
+/* ---------- hero: o cartaz da tela de título ---------- */
+.hero { position: relative; height: 100svh; min-height: 620px; max-height: 1100px; overflow: hidden; background: var(--tinta); }
+.cena { position: absolute; inset: 0 0 46% 0; }
+.cena img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; animation: cena-entra 900ms var(--c-assenta) both; }
+@keyframes cena-entra { from { transform: scale(1.06); } }
+.faixa, .folha { position: absolute; inset: 44% 0 0 0; clip-path: polygon(0 19%, 21% 15.6%, 22% 16.6%, 52% 9.4%, 53% 10.2%, 77% 4.2%, 78% 5%, 100% 0, 100% 100%, 0 100%); animation: folha-sobe 320ms var(--c-assenta) both; }
+.faixa.f3 { background: var(--tinta); translate: 0 -19px; animation-delay: 120ms; }
+.faixa.f2 { background: var(--amarelo); translate: 0 -15px; animation-delay: 80ms; }
+.faixa.f1 { background: var(--vermelho); translate: 0 -8px; animation-delay: 40ms; }
+.folha { background: radial-gradient(circle, var(--papel-2) 30%, transparent 33%) 0 0 / 7px 7px, var(--papel); }
+.folha::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, transparent 0, var(--papel) 30%); }
+@keyframes folha-sobe { from { transform: translateY(104%); } }
+
+.cartaz { position: absolute; left: 0; right: 0; bottom: 0; top: 44%; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 0 20px calc(18px + env(safe-area-inset-bottom)); color: var(--tinta); }
+.logo { width: min(78vw, 330px); height: auto; margin-top: -58px; filter: drop-shadow(4px 4px 0 rgba(18, 20, 43, .22)); animation: logo-bate 340ms var(--c-soco) 360ms both; }
+@keyframes logo-bate { from { transform: scale(1.5) rotate(-6deg); opacity: 0; } 40% { opacity: 1; } }
+.mote { margin-top: 6px; font-family: var(--f-grito); font-weight: 400; font-size: 28px; line-height: 1.05; color: var(--vermelho); rotate: -2.5deg; animation: assenta 200ms var(--c-soco) 620ms both; }
+.premissa { margin-top: 12px; max-width: 22em; font-size: 19px; line-height: 1.2; text-wrap: balance; animation: assenta 200ms var(--c-soco) 700ms both; }
+.acoes { margin-top: auto; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 14px; }
+.botao { --placa-fundo: var(--amarelo); --placa-borda: var(--tinta); display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: min(100%, 340px); min-height: 64px; padding: 0 26px;
+  font-family: var(--f-cartaz); font-weight: 400; font-size: 32px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--tinta); white-space: nowrap; flex: none;
+  filter: drop-shadow(5px 5px 0 var(--tinta-sombra)); transition: translate 70ms var(--c-assenta), filter 70ms var(--c-assenta); animation: assenta 200ms var(--c-soco) 780ms both; }
+.botao i { width: 18px; height: 22px; background: var(--vermelho); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.botao:active { translate: 4px 4px; filter: drop-shadow(1px 1px 0 var(--tinta-sombra)); }
+.rodape-hero { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.gratis { white-space: nowrap; font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.hero .estado { --u: 1px; animation: carimbo 200ms var(--c-soco) 1000ms both; }
+@keyframes assenta { from { transform: scale(.6) rotate(-5deg); opacity: 0; } }
+@keyframes carimbo { from { transform: scale(2.2) rotate(-8deg); opacity: 0; } 30% { opacity: 1; } }
+.selo { display: none; }
+
+/* ---------- seção 2: conheça os folgados (e bata neles) ---------- */
+.folgados { position: relative; padding: 76px 16px 70px; background: var(--tinta); overflow: hidden; }
+.folgados::before { content: ""; position: absolute; left: -10%; right: -10%; top: -26px; height: 52px; background: repeating-linear-gradient(115deg, var(--amarelo) 0 20px, var(--tinta) 20px 40px); border-block: 6px solid var(--tinta); rotate: -1.5deg; }
+.chamada { max-width: 1180px; margin: 0 auto; }
+.chamada .antes { display: block; font-family: var(--f-grito); font-weight: 400; font-size: clamp(34px, 9.4vw, 62px); line-height: 1.02; color: var(--papel); rotate: -3deg; transform-origin: 0 100%; }
+.chamada .grito { margin: 2px 0 0 -4px; font-size: clamp(42px, 12vw, 76px); rotate: -3deg; transform-origin: 0 50%; --u: 1px; }
+.chamada .grito::before { content: ""; position: absolute; z-index: -1; left: -60px; right: -22px; top: 14%; bottom: 6%; background: var(--vermelho); clip-path: var(--torto-a); }
+.chamada p { margin-top: 26px; max-width: 26em; font-size: 21px; line-height: 1.22; text-wrap: pretty; }
+.chamada p b { color: var(--amarelo); font-weight: 800; }
+
+.card { list-style: none; margin: 78px auto 0; padding: 0; max-width: 1180px; display: grid; gap: 54px 14px; }
+.luta { position: relative; display: grid; grid-template-columns: 38% 1fr; align-items: end; min-height: 190px; color: var(--tinta); --placa-fundo: var(--papel); --placa-borda: var(--tinta-sombra); rotate: var(--giro, -1deg); }
+.luta:nth-child(2n) { --placa-forma: var(--torto-b); --giro: 1deg; } .luta:nth-child(3n) { --placa-forma: var(--torto-c); --giro: -.6deg; }
+.luta .palco { position: relative; align-self: stretch; }
+.luta .boneco { position: absolute; left: 50%; bottom: 10px; height: 188px; width: auto; max-width: none; translate: -54% 0; transform-origin: 50% 70%; filter: drop-shadow(4px 4px 0 rgba(8, 9, 20, .3)); }
+.luta .texto { padding: 18px 16px 40px 4px; }
+.luta .n { display: inline-block; padding: 3px 8px 2px; font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; background: var(--tinta); color: var(--papel); }
+.luta h3 { margin-top: 7px; font-family: var(--f-cartaz); font-weight: 400; font-size: 29px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+.luta .faz { margin-top: 6px; font-size: 18px; line-height: 1.16; }
+.luta .fraco { display: inline-block; margin-top: 9px; padding: 5px 9px 4px; font-weight: 800; font-size: 15px; line-height: 1.12; letter-spacing: .03em; text-transform: uppercase; background: var(--vermelho); color: var(--papel); }
+.luta .fraco b { color: var(--amarelo); font-weight: 800; }
+/* o botão é o Soco do jogo: círculo amarelo, 64 px, e o cartão inteiro é o alvo */
+.soco { position: absolute; inset: 0; z-index: 3; }
+.soco span { position: absolute; right: 14px; bottom: -26px; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--amarelo); border: 3px solid var(--tinta);
+  box-shadow: 4px 4px 0 var(--tinta-sombra); font-family: var(--f-cartaz); font-weight: 400; font-size: 19px; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta); transition: translate 70ms var(--c-assenta), box-shadow 70ms var(--c-assenta); }
+.soco:active span { translate: 3px 3px; box-shadow: 1px 1px 0 var(--tinta-sombra); }
+.luta .star { position: absolute; z-index: 2; left: 50%; top: 8%; width: 120px; aspect-ratio: 1; translate: -50% 0; opacity: 0; pointer-events: none; }
+.star::before, .star::after { content: ""; position: absolute; clip-path: var(--estrela); }
+.star::before { inset: 0; background: var(--amarelo); } .star::after { inset: 14px; background: var(--branco); }
+.luta .carimbo { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; rotate: -8deg; padding: 8px 10px 6px; border: 3px solid var(--amarelo); background: var(--tinta); color: var(--amarelo);
+  font-family: var(--f-cartaz); font-weight: 400; font-size: 21px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; text-align: center; opacity: 0; }
+.luta.foi .star { animation: estrela 120ms steps(1) both; }
+.luta.foi .boneco { animation: voa 520ms var(--c-some) 130ms both; }
+.luta.foi .carimbo { opacity: 1; animation: carimbo 200ms var(--c-soco) 420ms backwards; }
+.luta.foi .soco { pointer-events: none; } .luta.foi .soco span { opacity: 0; transition: opacity 140ms; }
+.luta.foi { animation: tranco 160ms linear; }
+@keyframes estrela { 0% { opacity: 1; transform: scale(.62) rotate(-14deg); } 34% { opacity: 1; transform: scale(1.12) rotate(9deg); } 67% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+@keyframes voa { 0% { transform: rotate(9deg) scale(.94); } 100% { transform: translate(120vw, -90vh) rotate(560deg) scale(.6); } }
+@keyframes tranco { 0% { translate: 5px -3px; } 50% { translate: -3px 2px; } 100% { translate: 0 0; } }
+
+.placar { max-width: 1180px; margin: 64px auto 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.placar p { font-family: var(--f-cartaz); font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: .02em; text-transform: uppercase; }
+.placar p b { color: var(--amarelo); font-weight: 400; }
+.placar .botao { width: auto; }
+
+/* manchete de 100%: atravessa a tela no terço de cima, atrás do HUD */
+.manchete { position: fixed; z-index: 20; left: -5%; right: -5%; top: 22%; padding: 14px 0 10px; text-align: center; background: var(--fogo); border-block: 5px solid var(--tinta); rotate: -2deg; pointer-events: none;
+  font-family: var(--f-grito); font-size: clamp(40px, 11vw, 96px); line-height: 1; color: var(--tinta); clip-path: inset(0 100% 0 0); }
+.louco .manchete { animation: manchete 1470ms linear both; }
+@keyframes manchete { 0% { clip-path: inset(0 100% 0 0); animation-timing-function: var(--c-assenta); } 22% { clip-path: inset(0 0 0 0); } 90% { clip-path: inset(0 0 0 0); animation-timing-function: var(--c-some); } 100% { clip-path: inset(0 0 0 100%); } }
+
+/* ---------- computador ---------- */
+@media (min-width: 900px) {
+  :root { --hud: 64px; }
+  body { font-size: 22px; }
+  .hud { padding: 14px 22px; gap: 16px; } .aquece { max-width: 560px; padding: 9px 18px 9px 10px; gap: 12px; }
+  .ficha { width: 50px; height: 50px; } .aquece .rot { font-size: 16px; } .aquece .num { font-size: 28px; } .aquece .mais { font-size: 17px; } .barra { height: 18px; }
+  .hud .jogar { min-height: 54px; padding: 0 26px; font-size: 24px; }
+  .hero { min-height: 600px; }
+  .cena { inset: 0 0 0 34%; } .cena img { object-position: 40% 50%; }
+  .faixa, .folha { inset: 0 auto 0 0; width: 55%; clip-path: polygon(0 0, 100% 0, 97% 21%, 97.5% 22%, 92.4% 52%, 91.8% 53%, 88.2% 77%, 88.7% 78%, 84.5% 100%, 0 100%); animation-name: folha-entra; }
+  .faixa.f3 { translate: 28px 0; } .faixa.f2 { translate: 22px 0; } .faixa.f1 { translate: 12px 0; }
+  @keyframes folha-entra { from { transform: translateX(-104%); } }
+  .cartaz { top: 0; right: auto; width: 46vw; padding: var(--hud) 0 0 clamp(28px, 4.5vw, 84px); align-items: flex-start; justify-content: center; text-align: left; }
+  .logo { width: min(36vw, 560px); margin: 0 0 0 -8px; }
+  .mote { font-size: clamp(30px, 2.9vw, 46px); margin: 8px 0 0 6px; }
+  .premissa { font-size: clamp(20px, 1.6vw, 25px); margin: 18px 0 0 6px; max-width: 19em; }
+  .acoes { margin-top: 30px; flex-direction: row; justify-content: flex-start; gap: 26px; padding: 0 0 0 6px; width: auto; }
+  .botao { width: auto; min-height: 76px; font-size: 40px; padding: 0 38px 0 34px; }
+  .botao:hover { translate: -2px -2px; filter: drop-shadow(7px 7px 0 var(--tinta-sombra)); }
+  .rodape-hero { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero .estado { --u: 1.15px; }
+  .selo { display: grid; place-items: center; position: absolute; top: calc(var(--hud) + 26px); right: 34px; width: 214px; aspect-ratio: 1; filter: drop-shadow(5px 5px 0 var(--tinta-sombra)); rotate: 8deg; animation: selo-entra 420ms var(--c-soco) 1000ms both; }
+  .selo::before { content: ""; position: absolute; inset: 0; background: var(--tinta); clip-path: var(--estrela); }
+  .selo::after { content: ""; position: absolute; inset: 11px; background: var(--vermelho); clip-path: var(--estrela); }
+  .selo p { position: relative; z-index: 1; text-align: center; rotate: -9deg; font-family: var(--f-grito); font-size: 30px; line-height: .95; color: var(--amarelo); }
+  .selo small { display: block; margin-bottom: 4px; font-family: var(--f-placa); font-weight: 800; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--papel); }
+  @keyframes selo-entra { from { transform: scale(0) rotate(-140deg); } }
+
+  .folgados { padding: 120px 40px 110px; }
+  .chamada { display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 70px; }
+  .chamada p { margin: 0 0 14px; font-size: 24px; }
+  .card { margin-top: 150px; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+  .soco span { right: auto; }
+  .luta { display: block; min-height: 0; padding-top: 150px; }
+  .luta .palco { position: absolute; left: 0; right: 0; top: 0; height: 150px; }
+  .luta .boneco { height: 250px; bottom: -8px; translate: -50% 0; }
+  .luta .texto { padding: 18px 18px 58px; }
+  .luta h3 { font-size: 30px; }
+  .soco span { left: 50%; translate: -50% 0; bottom: -30px; width: 76px; height: 76px; font-size: 21px; }
+  .soco:hover span { translate: calc(-50% - 2px) -2px; box-shadow: 6px 6px 0 var(--tinta-sombra); }
+  .soco:active span { translate: calc(-50% + 3px) 3px; }
+  .luta .star { left: 50%; top: -70px; width: 170px; } .luta .carimbo { left: 50%; top: 70px; font-size: 24px; }
+  .placar { margin-top: 110px; flex-direction: row; align-items: center; gap: 40px; } .placar p { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+  .barra b { animation: none; } .luta.foi .boneco { animation: none; opacity: 0; } .louco .manchete { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ============================================================ seções 3 a 9 ============================================================ */
+html:not(.js) .soco, html:not(.js) .golpe, html:not(.js) .linguas, html:not(.js) .tocar, html:not(.js) .pips { display: none; }
+[data-estado="breve"] .navegador, [data-estado="breve"] .qr, [data-estado="breve"] .preco { display: none; }
+.navegador { display: none; min-height: 44px; align-items: center; justify-content: center; padding: 0 8px; font-weight: 800; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; }
+.com-loja .navegador { display: inline-flex; }
+.com-loja .so-web { display: none; }
+.hero .botao { font-size: clamp(24px, 7.6vw, 32px); }
+
+/* vídeo por cima da foto: some sem deixar rastro se o arquivo não existir */
+.filme { position: relative; overflow: hidden; background: var(--tinta); }
+.filme img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.filme video, .cena video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.filme video.rodando, .cena video.rodando { opacity: 1; }
+.cena picture { display: contents; }
+.cena video { object-position: 52% 50%; }
+.filme.larga { aspect-ratio: 16 / 9; max-width: 1180px; margin: 40px auto 0; border: 4px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta-sombra); rotate: -.6deg; }
+
+section:not(.hero):not(.folgados) { position: relative; padding: 68px 16px 72px; overflow: hidden; }
+.papel { color: var(--tinta); background: radial-gradient(circle, var(--papel-2) 30%, transparent 33%) 0 0 / 7px 7px, var(--papel); }
+.papel .chamada .antes { color: var(--tinta); }
+.papel .chamada p b { color: var(--vermelho); }
+.chamada h2 { margin: 0; }
+.rotulo { --placa-fundo: var(--tinta); --placa-borda: var(--tinta); display: inline-block; padding: 9px 16px 8px; font-weight: 800; font-size: 15px; letter-spacing: .09em; line-height: 1.15; text-transform: uppercase; color: var(--papel); }
+
+/* 3 · trailer */
+.tela-filme { position: relative; max-width: 1040px; aspect-ratio: 9 / 16; margin: 34px auto 0; max-height: 82svh; min-height: 440px; border: 4px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta-sombra); }
+.tela-filme .video-trailer { position: absolute; inset: 0; }
+.tela-filme video { pointer-events: auto; }
+.tela-filme video:not(.rodando) { pointer-events: none; }
+.capa { position: absolute; inset: 0; overflow: hidden; background: var(--vermelho); }
+.tocando .capa { display: none; }
+.capa-folha { position: absolute; z-index: 1; inset: 0 0 62% 0; display: grid; align-content: center; padding: 0 18px 20px; clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); background: radial-gradient(circle, var(--papel-2) 30%, transparent 33%) 0 0 / 7px 7px, var(--papel); }
+.capa-grito { font-family: var(--f-grito); font-weight: 400; font-size: clamp(27px, 8vw, 58px); line-height: 1.04; color: var(--tinta); rotate: -3deg; }
+.capa-grito span { display: block; }
+.capa-grito b { display: block; font-weight: 400; color: var(--vermelho); }
+.capa-boneco { position: absolute; right: -36%; bottom: -2%; width: 150%; max-width: none; height: auto; }
+.tocar { position: absolute; z-index: 2; left: 50%; top: 58%; translate: -50% -50%; width: 96px; height: 96px; border-radius: 50%; background: var(--amarelo); border: 4px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta-sombra); display: grid; place-items: center; }
+.tocar i { width: 30px; height: 36px; margin-left: 8px; background: var(--vermelho); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.forno { display: none; position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; --placa-fundo: var(--papel); --placa-borda: var(--tinta); margin: 0; padding: 12px 16px; font-weight: 800; font-size: 16px; line-height: 1.15; letter-spacing: .05em; text-align: center; text-transform: uppercase; color: var(--tinta); }
+.sem-filme .forno { display: block; }
+.sem-filme .tocar, .trailer.sem-filme .pronto-so { display: none; }
+
+/* 4 · heróis: três faixas nas cores dos três */
+section.herois { padding: 62px 0 0; background: var(--tinta); }
+.herois > h2 { padding: 0 16px 36px; }
+.trio { list-style: none; margin: 0; padding: 0; display: grid; }
+.heroi { position: relative; display: flex; flex-direction: column; align-items: center; padding: 26px 16px 30px; color: var(--tinta); background: var(--cor); border-top: 6px solid var(--tinta); }
+.heroi[data-h="werdum"] { --cor: var(--werdum); } .heroi[data-h="dida"] { --cor: var(--dida); } .heroi[data-h="thor"] { --cor: var(--thor); }
+.heroi .arte { position: relative; width: min(100%, 360px); }
+.heroi .filme { aspect-ratio: 4 / 5; background: var(--cor); border: 4px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta-sombra); }
+.heroi .ficha-h { position: relative; width: min(100%, 340px); margin-top: -16px; padding: 16px 18px 16px; --placa-fundo: var(--papel); --placa-borda: var(--tinta); text-align: center; z-index: 1; }
+.heroi h3 { font-family: var(--f-cartaz); font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+.heroi .ep { font-weight: 800; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--vermelho); }
+.heroi .linha-h { margin-top: 6px; font-size: 19px; line-height: 1.18; text-wrap: balance; }
+.golpe { position: absolute; inset: 0; z-index: 3; width: 100%; }
+.brado { position: absolute; z-index: 2; left: -6px; right: -6px; bottom: 22px; margin: 0; text-align: center; pointer-events: none; }
+.brado .grito { font-size: clamp(30px, 9vw, 40px); rotate: -5deg; --u: 1px; }
+.heroi .brado { visibility: hidden; }
+.heroi.bateu .brado { visibility: visible; animation: carimbo 200ms var(--c-soco) both; }
+.heroi .star { position: absolute; z-index: 2; left: 50%; top: 14%; width: 170px; aspect-ratio: 1; translate: -50% 0; opacity: 0; pointer-events: none; }
+.heroi.bateu .star { animation: estrela 120ms steps(1) both; }
+.heroi.bateu .arte { animation: tranco 160ms linear; }
+
+/* 5 · chefes: um cartaz por tela */
+section.chefes { background: var(--tinta); }
+.lutas-chefe { list-style: none; max-width: 1080px; margin: 54px auto 0; padding: 0; display: grid; gap: 96px; }
+.chefe { position: relative; display: grid; justify-items: center; gap: 18px; }
+.cab-chefe { width: min(100%, 420px); }
+.cab-chefe .rotulo { --placa-borda: var(--papel); }
+.cab-chefe h3 { margin-top: 10px; font-family: var(--f-cartaz); font-weight: 400; line-height: .98; text-transform: uppercase; text-shadow: 5px 5px 0 var(--vermelho-2); }
+.cab-chefe h3 span { display: block; font-size: 40px; } .cab-chefe h3 b { display: block; font-weight: 400; font-size: clamp(46px, 14vw, 68px); }
+.chefe .arte { position: relative; width: min(100%, 420px); }
+.chefe .filme { aspect-ratio: 4 / 5; border: 4px solid var(--papel); box-shadow: 7px 7px 0 var(--tinta-sombra); }
+.chefe .brado { bottom: 30px; }
+.chefe .info { width: min(100%, 420px); display: grid; justify-items: start; gap: 8px; margin-top: 16px; }
+.chefe .fala { position: relative; --placa-fundo: var(--papel); --placa-borda: var(--tinta-sombra); margin: 0 0 8px; padding: 14px 18px 12px; font-family: var(--f-cartaz); font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; color: var(--tinta); rotate: -1.5deg; }
+.chefe .regra-r { padding: 4px 9px 3px; font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; background: var(--amarelo); color: var(--tinta); }
+.chefe h4 { margin: 0; font-family: var(--f-cartaz); font-weight: 400; font-size: 34px; line-height: 1.02; text-transform: uppercase; }
+.chefe .regra { font-size: 21px; line-height: 1.2; }
+.chefe .info .fraco { margin-top: 4px; padding: 8px 12px 7px; font-weight: 800; font-size: 17px; line-height: 1.15; letter-spacing: .03em; text-transform: uppercase; background: var(--vermelho); }
+.chefe .info .fraco b { color: var(--amarelo); font-weight: 800; }
+.pips { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.pips i { width: 22px; height: 16px; background: var(--tinta-2); border: 2px solid var(--papel); transform: skewX(-12deg); }
+.pips i.cheio { background: var(--amarelo); }
+.chefe .soco span { right: -6px; bottom: -28px; width: 84px; height: 84px; font-size: 23px; }
+.chefe .star { position: absolute; z-index: 2; left: 50%; top: 22%; width: 230px; aspect-ratio: 1; translate: -50% 0; opacity: 0; pointer-events: none; }
+.chefe .carimbo { position: absolute; z-index: 2; left: 50%; top: 44%; translate: -50% -50%; rotate: -8deg; padding: 12px 18px 10px; border: 4px solid var(--amarelo); background: var(--tinta); color: var(--amarelo); font-family: var(--f-cartaz); font-weight: 400; font-size: 36px; line-height: 1; text-align: center; text-transform: uppercase; opacity: 0; pointer-events: none; }
+.chefe.levou .star { animation: estrela 120ms steps(1) both; }
+.chefe.levou .filme { animation: tranco 160ms linear; }
+.chefe.foi .carimbo { opacity: 1; animation: carimbo 200ms var(--c-soco) 140ms backwards; }
+.chefe.foi .soco { pointer-events: none; } .chefe.foi .soco span { opacity: 0; }
+/* quando há cartaz filmado no idioma, ele já traz nome, fala e grito: o texto vivo fica só para o leitor de tela */
+.chefe.com-cartaz .cab-chefe, .chefe.com-cartaz .fala, .chefe.com-cartaz .brado { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; padding: 0; }
+
+/* 6 · turma */
+.dupla-texto { max-width: 1180px; margin: 34px auto 0; display: grid; gap: 18px; font-size: 21px; line-height: 1.22; }
+.dupla-texto b { font-weight: 800; color: var(--vermelho); }
+
+/* 7 · o ingresso de papel */
+section.entrada { background: var(--tinta); }
+.ingresso { position: relative; max-width: 760px; margin: 52px auto 0; display: flex; flex-direction: column; rotate: -1.5deg; color: var(--tinta); }
+.ingresso .corpo { --placa-fundo: var(--papel); --placa-borda: var(--tinta-sombra); padding: 18px 18px 22px; }
+.tarja { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 0 12px; padding: 7px 12px 6px; background: var(--tinta); color: var(--papel); font-weight: 800; font-size: 13px; letter-spacing: .07em; text-transform: uppercase; }
+.tarja span:first-child { color: var(--amarelo); }
+.ingresso h3 { font-family: var(--f-cartaz); font-weight: 400; font-size: 34px; line-height: 1.02; text-transform: uppercase; }
+.ingresso ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; font-weight: 800; font-size: 17px; text-transform: uppercase; letter-spacing: .03em; line-height: 1.1; }
+.ingresso li { display: flex; gap: 9px; align-items: baseline; }
+.ingresso li::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--amarelo); border: 2px solid var(--tinta); rotate: 8deg; }
+.leque { display: flex; justify-content: center; margin-top: 20px; }
+.leque img { width: 29%; height: auto; border: 3px solid var(--tinta); box-shadow: 2px 2px 0 var(--tinta-sombra); }
+.leque img + img { margin-left: -5%; } .leque img:nth-child(odd) { rotate: -5deg; } .leque img:nth-child(even) { rotate: 4deg; translate: 0 8px; }
+.canhoto { --placa-fundo: var(--tinta); --placa-borda: var(--papel); display: grid; justify-items: center; align-content: center; gap: 4px; padding: 22px 20px 18px; color: var(--papel); text-align: center; }
+.canhoto strong { font-family: var(--f-cartaz); font-weight: 400; font-size: 52px; line-height: 1; color: var(--amarelo); }
+.canhoto em { font-style: normal; font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.canhoto .preco { display: none; }
+[data-estado="ja"]:lang(pt) .canhoto .preco { display: block; }
+[data-estado="ja"]:lang(pt) .canhoto .vez { display: none; }
+.ingresso .bilhete { position: absolute; z-index: 2; right: -6px; top: -20px; width: 66px; height: auto; rotate: 9deg; filter: drop-shadow(3px 3px 0 var(--tinta-sombra)); }
+
+/* 8 · fecho */
+.fecho { text-align: center; }
+.fecho .filme.larga { margin-top: 0; }
+.fecho h2 { max-width: 16em; margin: 40px auto 0; font-family: var(--f-cartaz); font-weight: 400; font-size: clamp(36px, 10vw, 68px); line-height: 1.05; text-transform: uppercase; text-wrap: balance; }
+.fecho h2 b { font-weight: 400; color: var(--vermelho); }
+.acoes-fim { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.qr { display: none; }
+
+/* 9 · rodapé */
+.rodape { display: grid; justify-items: center; gap: 16px; padding: 56px 16px calc(36px + env(safe-area-inset-bottom)); text-align: center; background: var(--tinta); border-top: 6px solid var(--tinta-2); }
+.rodape img { width: 110px; height: auto; padding: 12px 14px; background: var(--papel); clip-path: var(--torto-b); }
+.rodape nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+.rodape nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; min-height: 44px; padding: 0 10px; font-weight: 800; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; }
+.linguas a[aria-current] { background: var(--papel); color: var(--tinta); clip-path: var(--torto-a); }
+
+@media (min-width: 700px) {
+  .tela-filme { aspect-ratio: 16 / 9; min-height: 0; max-height: none; }
+  .capa-folha { inset: 0 56% 0 0; clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); padding: 0 12% 0 5%; }
+  .capa-grito { font-size: clamp(30px, 4.6vw, 62px); }
+  .capa-boneco { right: -12%; width: 82%; bottom: -8%; }
+  .tocar { left: 62%; top: 50%; }
+  .forno { left: auto; right: 20px; bottom: 20px; max-width: 24em; }
+}
+@media (min-width: 900px) {
+  section:not(.hero):not(.folgados) { padding: 110px 40px 120px; }
+  section.herois { padding: 100px 0 0; }
+  .herois > h2 { display: block; padding: 0 40px 50px; }
+  .herois > h2 .antes { display: block; }
+  .trio { grid-template-columns: repeat(3, 1fr); }
+  .heroi { border-left: 3px solid var(--tinta); border-right: 3px solid var(--tinta); padding: 40px 20px 50px; }
+  .lutas-chefe { max-width: 1180px; gap: 96px; margin-top: 80px; }
+  /* cartaz grande (420 px ou mais) e a regra colada nele */
+  .chefe { --cartaz: clamp(420px, 68svh, 520px); grid-template-columns: var(--cartaz) minmax(0, 520px); grid-template-rows: 1fr auto auto 1fr; justify-content: center; justify-items: start; column-gap: 56px; }
+  .chefe:nth-child(even) { grid-template-columns: minmax(0, 520px) var(--cartaz); }
+  .chefe .arte { grid-column: 1; grid-row: 1 / -1; width: 100%; }
+  .chefe .cab-chefe { grid-column: 2; grid-row: 2; width: 100%; }
+  .chefe .info { grid-column: 2; grid-row: 3; margin: 0; width: 100%; gap: 14px; }
+  .chefe:nth-child(even) .arte { grid-column: 2; } .chefe:nth-child(even) .cab-chefe, .chefe:nth-child(even) .info { grid-column: 1; }
+  .chefe:nth-child(even) .cab-chefe, .chefe:nth-child(even) .info { justify-self: end; }
+  .chefe.com-cartaz .info { grid-row: 2 / 4; align-self: center; }
+  .cab-chefe h3 span { font-size: 56px; } .cab-chefe h3 b { font-size: 92px; }
+  .chefe .fala { font-size: 32px; }
+  .chefe .regra-r { font-size: 17px; }
+  .chefe h4 { font-size: 62px; }
+  .chefe .regra { font-size: 28px; }
+  .chefe .info .fraco { font-size: 23px; padding: 12px 18px 10px; }
+  .pips { font-size: 17px; } .pips i { width: 34px; height: 24px; }
+  .dupla-texto { grid-template-columns: 1fr 1fr; gap: 60px; font-size: 24px; }
+  .ingresso { flex-direction: row; }
+  .ingresso .corpo { flex: 1; } .canhoto { width: 220px; flex: none; }
+  .acoes-fim { flex-direction: row; justify-content: center; gap: 30px; }
+  .qr:not([hidden]) { display: flex; justify-content: center; gap: 46px; margin-top: 46px; }
+  [data-estado="breve"] .qr { display: none; }
+  .com-loja .qr { display: none; }
+  .qr a { display: grid; justify-items: center; gap: 8px; font-weight: 800; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+  .qr img { border: 4px solid var(--tinta); box-shadow: 5px 5px 0 var(--tinta-sombra); }
+}
+@media (max-height: 760px) and (max-width: 899px) {
+  .hero .logo { width: min(66vw, 280px); margin-top: -50px; }
+  .hero .mote { font-size: 25px; }
+  .hero .premissa { font-size: 17px; margin-top: 8px; }
+  .hero .botao { min-height: 56px; }
+  .hero .acoes { gap: 8px; padding-top: 8px; }
+  .hero .rodape-hero { gap: 6px 12px; }
+}
+/* o grito fica acima do botão de soco; a chamada dos chefes é comprida, o texto vai embaixo */
+.chefe .brado { bottom: 66px; }
+.chefes .chamada { display: block; }
+.chefes .chamada p { margin-top: 26px; }
+
+/* cabeçalho: depois do hero ganha a faixa de tinta, para o texto da página não vazar entre a barra e o botão */
+html { scroll-padding-top: 84px; }
+.hud.chapado { background: var(--tinta); border-bottom: 4px solid var(--tinta-sombra); pointer-events: auto; }
+.hud.chapado .aquece { --placa-borda: var(--tinta-2); }
+
+/* trailer por idioma: o pôster filmado, quando existe, cobre a composição desenhada em HTML */
+.capa-poster { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.com-poster .capa-poster { visibility: visible; }
+.com-poster .capa-folha, .com-poster .capa-boneco { visibility: hidden; }
+.trailer.com-poster .tela-filme, .trailer.tocando .tela-filme { aspect-ratio: 16 / 9; min-height: 0; max-height: none; }
+/* o pôster filmado traz o nome no meio: o botão vai para o canto de baixo */
+.trailer.com-poster .tocar { left: auto; top: auto; right: 14px; bottom: 14px; translate: none; width: 72px; height: 72px; }
+.video-trailer video { object-fit: contain; }
+
+/* o vídeo da capa usa o mesmo enquadramento da imagem parada, para não saltar quando começa */
+@media (min-width: 900px) { .cena video { object-position: 40% 50%; } }

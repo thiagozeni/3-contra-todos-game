@@ -1,0 +1,299 @@
+<!doctype html>
+<!--
+  Estado do lançamento: TUDO o que muda está nos atributos desta tag <html>.
+    data-estado="breve|ja"  (ou ?estado=ja só para conferir)
+    data-jogo / data-appstore / data-play  endereços; data-preco aparece só com "ja" e em português.
+  Se um endereço de loja mudar, gere de novo img/qr-appstore.svg e img/qr-play.svg (o desenho do QR carrega o endereço).
+-->
+<html lang="pt-BR" data-estado="breve" data-jogo="https://3contratodos.com/v2/" data-appstore="https://apps.apple.com/app/id6761487568" data-play="https://play.google.com/store/apps/details?id=com.werdumfight.app" data-preco="R$ 4,90">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3 Contra Todos · O Wand só quer treinar em paz</title>
+<meta name="description" content="Pancadaria 3D de rir. Tire os folgados de perto do Wand, sozinho ou com mais dois amigos. A primeira fase é grátis, no navegador.">
+<meta name="theme-color" content="#12142b">
+<!-- ligar quando o app estiver na loja: <meta name="apple-itunes-app" content="app-id=6761487568"> -->
+<link rel="canonical" href="https://3contratodos.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://3contratodos.com/">
+<link rel="alternate" hreflang="en" href="https://3contratodos.com/?lang=en">
+<link rel="alternate" hreflang="es" href="https://3contratodos.com/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://3contratodos.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3 Contra Todos">
+<meta property="og:url" content="https://3contratodos.com/">
+<meta property="og:title" content="3 Contra Todos · O Wand só quer treinar em paz">
+<meta property="og:description" content="Pancadaria 3D de rir. Tire os folgados de perto do Wand, sozinho ou com mais dois amigos. A primeira fase é grátis, no navegador.">
+<meta property="og:image" content="https://3contratodos.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3 Contra Todos · O Wand só quer treinar em paz">
+<meta name="twitter:description" content="Pancadaria 3D de rir. Tire os folgados de perto do Wand, sozinho ou com mais dois amigos. A primeira fase é grátis, no navegador.">
+<meta name="twitter:image" content="https://3contratodos.com/og.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "3 Contra Todos", "url": "https://3contratodos.com/", "image": "https://3contratodos.com/og.jpg", "description": "Pancadaria 3D de rir. Tire os folgados de perto do Wand, sozinho ou com mais dois amigos. A primeira fase é grátis, no navegador.", "inLanguage": ["pt-BR", "en", "es"], "genre": ["Beat 'em up", "Comédia"], "gamePlatform": "Web browser", "playMode": ["SinglePlayer", "CoOp"], "author": {"@type": "Organization", "name": "Cachorradas Estúdios"}}</script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/anton-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=c5c086a4">
+<link rel="stylesheet" href="site.css?v=c5c086a4">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4YRY0BF18S"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag("js", new Date()); gtag("config", "G-4YRY0BF18S");</script>
+</head>
+<body>
+
+<header class="hud" id="hud">
+  <div class="aquece placa" role="progressbar" data-ta="aria-label:a_barra" aria-label="Aquecimento do Wand" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="aquece">
+    <span class="ficha"><img class="wand" src="arte/rosto-wand.webp" alt=""><img class="pit" src="arte/rosto-pit.webp" alt=""></span>
+    <div class="meio">
+      <div class="linha"><span class="rot" id="rot">Aquecimento</span><span><span class="mais" id="mais">+8</span><span class="num" id="num">0%</span></span></div>
+      <div class="barra"><i></i><b></b></div>
+    </div>
+  </div>
+  <a class="jogar placa acao-topo" href="https://3contratodos.com/v2/" data-t="jogar">Jogar</a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="cena">
+      <picture>
+        <source media="(min-width: 900px)" srcset="arte/hero-praca.jpg">
+        <img src="arte/hero-praca-m.jpg" width="1100" height="1080" data-ta="alt:alt_hero" alt="Na praça, o Wand tenta aquecer cercado de folgados enquanto os três abrem caminho na pancada" fetchpriority="high">
+      </picture>
+      <video muted playsinline loop preload="none" poster="arte/hero-praca-m.jpg" data-poster="arte/hero-praca.jpg" data-src="video/hero.mp4" data-src-m="video/hero-m.mp4" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <div class="faixa f3"></div><div class="faixa f2"></div><div class="faixa f1"></div><div class="folha"></div>
+
+    <div class="cartaz">
+      <h1 id="titulo" style="margin:0; line-height:0"><img class="logo" src="arte/logo.webp" width="1200" height="693" alt="3 Contra Todos"></h1>
+      <p class="mote" data-t="mote">O Wand só quer<br>treinar em paz.</p>
+      <p class="premissa" data-t="premissa">Os folgados não deixam. Escolha Werdum, Dida ou Thor e tire um por um de perto dele.</p>
+      <div class="acoes">
+        <a class="botao placa acao " href="https://3contratodos.com/v2/"><span data-t="jogar_agora">Jogar agora</span> <i aria-hidden="true"></i></a>
+        <div class="rodape-hero">
+          <span class="gratis"><span data-t="gratis">Primeira fase grátis</span><span class="so-web"> · <span data-t="gratis_nav">no navegador</span></span></span>
+          <a class="navegador" href="https://3contratodos.com/v2/" data-t="no_navegador">Jogar no navegador</a>
+          <p class="estado placa"><span class="breve"><small data-t="lojas">iPhone e Android</small><span data-t="em_breve">Em breve</span></span><span class="ja"><small data-t="lojas">iPhone e Android</small><span data-t="ja_tem">Já disponível</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="selo" aria-hidden="true"><p><small data-t="selo1">Contra</small><span data-t="selo2">todos os<br>folgados!</span></p></div>
+  </section>
+
+  <section class="folgados" id="folgados" aria-labelledby="t2">
+    <div class="chamada">
+      <h2 id="t2"><span class="antes" data-t="t2a">Você conhece</span> <span class="grito" data-t="t2b">esse folgado.</span></h2>
+      <p data-t="t2p">Todo bairro tem os seus. Na praça do Wand apareceram todos de uma vez. <b>Bata neles aqui mesmo:</b> cada um que vai pra casa aquece o Wand lá em cima.</p>
+    </div>
+
+    <ol class="card" id="card">
+      <li class="luta placa" data-k="cerveja">
+        <div class="palco"><img class="boneco" src="arte/folgado-cerveja.webp" width="515" height="761" alt="" loading="lazy"><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b></div>
+        <div class="texto"><span class="n" data-t="luta1">Luta 1</span><h3 data-t="f_cerveja">Segura Minha Cerveja</h3><p class="faz" data-t="d_cerveja">Briga na mão, um de cada vez. Avisa antes.</p><p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_cerveja">bata no preparo, ele derrama</b></p></div>
+        <button class="soco" type="button" data-ta="aria-label:soco_cerveja" aria-label="Dar um soco no Segura Minha Cerveja"><span aria-hidden="true" data-t="soco">Soco</span></button>
+      </li>
+      <li class="luta placa" data-k="selfie">
+        <div class="palco"><img class="boneco" src="arte/folgado-selfie.webp" width="418" height="900" alt="" loading="lazy"><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b></div>
+        <div class="texto"><span class="n" data-t="luta2">Luta 2</span><h3 data-t="f_selfie">Só Uma Foto</h3><p class="faz" data-t="d_selfie">Fica de longe e dispara um flash que cega.</p><p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_selfie">chegue antes, o flash sai na cara dele</b></p></div>
+        <button class="soco" type="button" data-ta="aria-label:soco_selfie" aria-label="Dar um soco no Só Uma Foto"><span aria-hidden="true" data-t="soco">Soco</span></button>
+      </li>
+      <li class="luta placa" data-k="coach">
+        <div class="palco"><img class="boneco" src="arte/folgado-coach.webp" width="568" height="870" alt="" loading="lazy"><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b></div>
+        <div class="texto"><span class="n" data-t="luta3">Luta 3</span><h3 data-t="f_coach">Coach</h3><p class="faz" data-t="d_coach">Nunca lutou. Grita, e a turma inteira acelera.</p><p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_coach">caiu, a turma desanima e senta</b></p></div>
+        <button class="soco" type="button" data-ta="aria-label:soco_coach" aria-label="Dar um soco no Coach"><span aria-hidden="true" data-t="soco">Soco</span></button>
+      </li>
+      <li class="luta placa" data-k="perna">
+        <div class="palco"><img class="boneco" src="arte/folgado-perna.webp" width="688" height="900" alt="" loading="lazy"><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b></div>
+        <div class="texto"><span class="n" data-t="luta4">Luta 4</span><h3 data-t="f_perna">Pulou o Dia de Perna</h3><p class="faz" data-t="d_perna">Soco nele não faz nem cócega.</p><p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_perna">chute. Olha essas pernas</b></p></div>
+        <button class="soco" type="button" data-ta="aria-label:soco_perna" aria-label="Dar um soco no Pulou o Dia de Perna"><span aria-hidden="true" data-t="soco">Soco</span></button>
+      </li>
+      <li class="luta placa" data-k="rapidinho">
+        <div class="palco"><img class="boneco" src="arte/folgado-rapidinho.webp" width="530" height="893" alt="" loading="lazy"><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b></div>
+        <div class="texto"><span class="n" data-t="luta5">Luta 5</span><h3 data-t="f_rapidinho">Rapidinho, Prometo</h3><p class="faz" data-t="d_rapidinho">Ignora todo mundo e corre direto pro Wand.</p><p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_rapidinho">qualquer toque. Escorrega longe</b></p></div>
+        <button class="soco" type="button" data-ta="aria-label:soco_rapidinho" aria-label="Dar um soco no Rapidinho, Prometo"><span aria-hidden="true" data-t="soco">Soco</span></button>
+      </li>
+    </ol>
+
+    <div class="placar">
+      <p class="conta" data-conta="folgados">Faltam <b>5 folgados</b> na sua tela.</p>
+      <a class="botao placa acao " href="https://3contratodos.com/v2/"><span data-t="jogar_agora">Jogar agora</span> <i aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <section class="trailer papel" id="trailer" aria-labelledby="t3">
+    <div class="chamada">
+      <h2 id="t3"><span class="antes" data-t="t3a">Olha a</span> <span class="grito" data-t="t3b">confusão.</span></h2>
+      <p class="rotulo placa pronto-so" data-t="t3p">30 segundos. Som ligado fica melhor.</p>
+    </div>
+    <div class="tela-filme">
+      <div class="filme video-trailer"><img src="img/chefe-sindico.jpg" width="720" height="900" alt="" loading="lazy"><video muted playsinline loop preload="none" poster="img/chefe-sindico.jpg" data-src="video/trailer-pt.mp4" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="capa">
+        <img class="capa-poster" width="1920" height="1080" alt="">
+        <div class="capa-folha"><p class="capa-grito"><span data-t="t2a">Você conhece</span><b data-t="t2b">esse folgado.</b></p></div>
+        <img class="capa-boneco" src="arte/ademar-guarda-close.webp" width="1867" height="1500" alt="" loading="lazy">
+        <button class="tocar" type="button" data-ta="aria-label:tocar" aria-label="Tocar o trailer, com som"><i aria-hidden="true"></i></button>
+        <p class="forno placa" data-t="forno">O trailer está no forno. A praça já está aberta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="herois" id="herois" aria-labelledby="t4">
+    <h2 id="t4" class="chamada"><span class="antes">Werdum, Dida</span> <span class="grito" data-t="t4b">ou Thor?</span></h2>
+    <ul class="trio">
+      <li class="heroi" data-h="werdum">
+        <div class="arte"><div class="filme "><img src="img/heroi-werdum.jpg" width="720" height="900" alt="Werdum no meio do golpe" loading="lazy" data-ta="alt:alt_werdum"><video muted playsinline loop preload="none" poster="img/heroi-werdum.jpg" data-src="video/heroi-werdum.mp4" aria-hidden="true" tabindex="-1"></video></div><i class="star" aria-hidden="true"></i><p class="brado" aria-hidden="true"><span class="grito" data-t="g_werdum">Vai, cavalo!</span></p></div>
+        <div class="ficha-h placa"><h3>Werdum</h3><p class="ep" data-t="ep_werdum">O Piadista</p><p class="linha-h" data-t="h_werdum">Bumerangue, careta e uma cavalaria no assobio.</p></div>
+        <button class="golpe" type="button" data-ta="aria-label:ver_werdum" aria-label="Ver o golpe de Werdum"></button>
+      </li>
+      <li class="heroi" data-h="dida">
+        <div class="arte"><div class="filme "><img src="img/heroi-dida.jpg" width="720" height="900" alt="Dida no meio do golpe" loading="lazy" data-ta="alt:alt_dida"><video muted playsinline loop preload="none" poster="img/heroi-dida.jpg" data-src="video/heroi-dida.mp4" aria-hidden="true" tabindex="-1"></video></div><i class="star" aria-hidden="true"></i><p class="brado" aria-hidden="true"><span class="grito" data-t="g_dida">Aula das dez!</span></p></div>
+        <div class="ficha-h placa"><h3>Dida</h3><p class="ep" data-t="ep_dida">O Professor</p><p class="linha-h" data-t="h_dida">Joelho, distância e pouca conversa.</p></div>
+        <button class="golpe" type="button" data-ta="aria-label:ver_dida" aria-label="Ver o golpe de Dida"></button>
+      </li>
+      <li class="heroi" data-h="thor">
+        <div class="arte"><div class="filme "><img src="img/heroi-thor.jpg" width="720" height="900" alt="Thor no meio do golpe" loading="lazy" data-ta="alt:alt_thor"><video muted playsinline loop preload="none" poster="img/heroi-thor.jpg" data-src="video/heroi-thor.mp4" aria-hidden="true" tabindex="-1"></video></div><i class="star" aria-hidden="true"></i><p class="brado" aria-hidden="true"><span class="grito" data-t="g_thor">Tô vendo, pai!</span></p></div>
+        <div class="ficha-h placa"><h3>Thor</h3><p class="ep" data-t="ep_thor">O Caçula</p><p class="linha-h" data-t="h_thor">Rápido, sem freio e com ajuda do pai.</p></div>
+        <button class="golpe" type="button" data-ta="aria-label:ver_thor" aria-label="Ver o golpe de Thor"></button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="chefes" id="chefes" aria-labelledby="t5">
+    <div class="chamada">
+      <h2 id="t5"><span class="antes" data-t="t5a">Cinco fases, cinco chefes</span> <span class="grito" data-t="t5b">A luta principal de cada fase.</span></h2>
+      <p data-t="t5p">Chefe é folgado grande: aguenta <b>três socos</b> e vale mais na barra.</p>
+    </div>
+    <ol class="lutas-chefe">
+      <li class="chefe com-cartaz" data-k="sindico">
+        <div class="cab-chefe"><p class="rotulo placa" data-t="lp1">Luta principal · Praça do Bairro</p><h3><span data-t="n1_sindico">Seu</span> <b data-t="n2_sindico">Ademar</b></h3></div>
+        <div class="arte"><div class="filme cartaz-chefe"><img src="img/chefe-sindico-pt.jpg" width="720" height="900" alt="Seu Ademar em posição de luta" loading="lazy" data-ta="alt:alt_sindico"><video muted playsinline loop preload="none" poster="img/chefe-sindico-pt.jpg" data-src="video/chefe-sindico-pt.mp4" aria-hidden="true" tabindex="-1"></video></div><p class="brado" aria-hidden="true"><span class="grito" data-t="gr_sindico">O síndico!</span></p><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b>
+          <button class="soco" type="button" data-ta="aria-label:soco_sindico" aria-label="Dar um soco em Seu Ademar"><span aria-hidden="true" data-t="soco">Soco</span></button></div>
+        <div class="info">
+          <p class="fala placa" data-t="fa_sindico">Isso vai pra ata!</p>
+          <p class="regra-r" data-t="regra">Regra da casa</p>
+          <h4 data-t="rn_sindico">Área multada</h4>
+          <p class="regra" data-t="rt_sindico">Bateu ali dentro, perdeu o especial.</p>
+          <p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_sindico">bater quando ele escreve a multa</b></p>
+          <p class="pips" aria-hidden="true"><i></i><i></i><i></i><span data-t="tres">três socos</span></p>
+        </div>
+      </li>
+      <li class="chefe com-cartaz" data-k="toninho">
+        <div class="cab-chefe"><p class="rotulo placa" data-t="lp2">Luta principal · Arena no México</p><h3><span data-t="n1_toninho">Toninho</span> <b data-t="n2_toninho">Cláusula</b></h3></div>
+        <div class="arte"><div class="filme cartaz-chefe"><img src="img/chefe-toninho-pt.jpg" width="720" height="900" alt="Toninho Cláusula em posição de luta" loading="lazy" data-ta="alt:alt_toninho"><video muted playsinline loop preload="none" poster="img/chefe-toninho-pt.jpg" data-src="video/chefe-toninho-pt.mp4" aria-hidden="true" tabindex="-1"></video></div><p class="brado" aria-hidden="true"><span class="grito" data-t="gr_toninho">O promotor!</span></p><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b>
+          <button class="soco" type="button" data-ta="aria-label:soco_toninho" aria-label="Dar um soco em Toninho Cláusula"><span aria-hidden="true" data-t="soco">Soco</span></button></div>
+        <div class="info">
+          <p class="fala placa" data-t="fa_toninho">Tá no contrato!</p>
+          <p class="regra-r" data-t="regra">Regra da casa</p>
+          <h4 data-t="rn_toninho">Só vale chute</h4>
+          <p class="regra" data-t="rt_toninho">(Ou soco. Ou voadora.) Golpe fora do contrato não conta.</p>
+          <p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_toninho">cumprir a cláusula até rasgar</b></p>
+          <p class="pips" aria-hidden="true"><i></i><i></i><i></i><span data-t="tres">três socos</span></p>
+        </div>
+      </li>
+      <li class="chefe com-cartaz" data-k="gogo">
+        <div class="cab-chefe"><p class="rotulo placa" data-t="lp3">Luta principal · Ginásio Municipal</p><h3><span data-t="n1_gogo">Adalberto</span> <b data-t="n2_gogo">Gogó</b></h3></div>
+        <div class="arte"><div class="filme cartaz-chefe"><img src="img/chefe-gogo-pt.jpg" width="720" height="900" alt="Adalberto Gogó em posição de luta" loading="lazy" data-ta="alt:alt_gogo"><video muted playsinline loop preload="none" poster="img/chefe-gogo-pt.jpg" data-src="video/chefe-gogo-pt.mp4" aria-hidden="true" tabindex="-1"></video></div><p class="brado" aria-hidden="true"><span class="grito" data-t="gr_gogo">O locutor!</span></p><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b>
+          <button class="soco" type="button" data-ta="aria-label:soco_gogo" aria-label="Dar um soco em Adalberto Gogó"><span aria-hidden="true" data-t="soco">Soco</span></button></div>
+        <div class="info">
+          <p class="fala placa" data-t="fa_gogo">Senhoooras e senhooores!</p>
+          <p class="regra-r" data-t="regra">Regra da casa</p>
+          <h4 data-t="rn_gogo">Holofote</h4>
+          <p class="regra" data-t="rt_gogo">Quem ele anuncia ganha o holofote. E a turma toda.</p>
+          <p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_gogo">levar a luz até ele</b></p>
+          <p class="pips" aria-hidden="true"><i></i><i></i><i></i><span data-t="tres">três socos</span></p>
+        </div>
+      </li>
+      <li class="chefe com-cartaz" data-k="portao">
+        <div class="cab-chefe"><p class="rotulo placa" data-t="lp4">Luta principal · Portão de Embarque</p><h3><span data-t="n1_portao">Jurandir</span> <b data-t="n2_portao">Conexão</b></h3></div>
+        <div class="arte"><div class="filme cartaz-chefe"><img src="img/chefe-portao-pt.jpg" width="720" height="900" alt="Jurandir Conexão em posição de luta" loading="lazy" data-ta="alt:alt_portao"><video muted playsinline loop preload="none" poster="img/chefe-portao-pt.jpg" data-src="video/chefe-portao-pt.mp4" aria-hidden="true" tabindex="-1"></video></div><p class="brado" aria-hidden="true"><span class="grito" data-t="gr_portao">O do portão!</span></p><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b>
+          <button class="soco" type="button" data-ta="aria-label:soco_portao" aria-label="Dar um soco em Jurandir Conexão"><span aria-hidden="true" data-t="soco">Soco</span></button></div>
+        <div class="info">
+          <p class="fala placa" data-t="fa_portao">Atenção: o portão mudou!</p>
+          <p class="regra-r" data-t="regra">Regra da casa</p>
+          <h4 data-t="rn_portao">Portão trocado</h4>
+          <p class="regra" data-t="rt_portao">Mudou o portão seis vezes. Hoje.</p>
+          <p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_portao">bater na placa com a turma correndo</b></p>
+          <p class="pips" aria-hidden="true"><i></i><i></i><i></i><span data-t="tres">três socos</span></p>
+        </div>
+      </li>
+      <li class="chefe com-cartaz" data-k="visita">
+        <div class="cab-chefe"><p class="rotulo placa" data-t="lp5">Luta principal · Quintal do Wand</p><h3><span data-t="n1_visita">Jairo</span> <b data-t="n2_visita">Tôindo</b></h3></div>
+        <div class="arte"><div class="filme cartaz-chefe"><img src="img/chefe-visita-pt.jpg" width="720" height="900" alt="Jairo Tôindo em posição de luta" loading="lazy" data-ta="alt:alt_visita"><video muted playsinline loop preload="none" poster="img/chefe-visita-pt.jpg" data-src="video/chefe-visita-pt.mp4" aria-hidden="true" tabindex="-1"></video></div><p class="brado" aria-hidden="true"><span class="grito" data-t="gr_visita">A visita!</span></p><i class="star" aria-hidden="true"></i><b class="carimbo" aria-hidden="true" data-t="casa">Foi pra<br>casa!</b>
+          <button class="soco" type="button" data-ta="aria-label:soco_visita" aria-label="Dar um soco em Jairo Tôindo"><span aria-hidden="true" data-t="soco">Soco</span></button></div>
+        <div class="info">
+          <p class="fala placa" data-t="fa_visita">Já tô indo!</p>
+          <p class="regra-r" data-t="regra">Regra da casa</p>
+          <h4 data-t="rn_visita">Só vou sentar</h4>
+          <p class="regra" data-t="rt_visita">Disse que já ia às duas. São nove. Sentou, está curando.</p>
+          <p class="fraco"><span data-t="pf">Ponto fraco:</span> <b data-t="w_visita">varrer ele do assento com a vassoura</b></p>
+          <p class="pips" aria-hidden="true"><i></i><i></i><i></i><span data-t="tres">três socos</span></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="turma papel" id="turma" aria-labelledby="t6">
+    <div class="chamada">
+      <h2 id="t6"><span class="antes" data-t="t6a">Chama</span> <span class="grito" data-t="t6b">a turma.</span></h2>
+    </div>
+    <div class="filme larga"><img src="img/turma.jpg" width="1600" height="900" alt="Os três batendo nos folgados na praça enquanto o Wand aquece" loading="lazy" data-ta="alt:alt_turma"><video muted playsinline loop preload="none" poster="img/turma.jpg" data-src="video/turma.mp4" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="dupla-texto">
+      <p data-t="t6p"><b>Até 3 na mesma luta.</b> Cada um no seu aparelho, com o código da sala, ou todos na mesma tela. Faltou gente? O jogo completa o trio.</p>
+      <p data-t="t6q"><b>Modo Sem fim:</b> os folgados não acabam. O ranking mostra quem aguentou mais.</p>
+    </div>
+  </section>
+
+  <section class="entrada" id="ingresso" aria-labelledby="t7">
+    <div class="chamada">
+      <h2 id="t7"><span class="antes" data-t="t7a">A praça é</span> <span class="grito" data-t="t7b">por conta da casa.</span></h2>
+      <p data-t="t7p">Uma compra só libera as outras quatro fases, os chefes e o Sem fim. <b>Sem anúncio. Sem assinatura. Sem moedinha.</b></p>
+    </div>
+    <div class="ingresso">
+      <div class="corpo placa">
+        <p class="tarja"><span data-t="i1">Ingresso único</span><span data-t="i2">Paga uma vez · vale pra sempre</span></p>
+        <h3 data-t="i3">O jogo completo</h3>
+        <ul><li data-t="i4">+4 arenas e seus chefes</li><li data-t="i5">Modo Sem fim</li><li data-t="i6">Em rede, vale pra sala toda</li></ul>
+        <div class="leque" aria-hidden="true"><img src="img/fase-arena.webp" width="360" height="203" alt="" loading="lazy"><img src="img/fase-ginasio.webp" width="360" height="203" alt="" loading="lazy"><img src="img/fase-aeroporto.webp" width="360" height="203" alt="" loading="lazy"><img src="img/fase-quintal.webp" width="360" height="203" alt="" loading="lazy"></div>
+      </div>
+      <div class="canhoto placa"><strong class="vez">1×</strong><strong class="preco">R$ 4,90</strong><em data-t="i7">Compra única</em></div>
+      <svg class="bilhete" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 5.5 41 3.5 41.3 10.4A4.6 4.6 0 0 0 41.7 19.5L42 26.5 2 25.5 2.2 19.4A4.6 4.6 0 0 0 2.6 10.3Z" fill="#ffc61a" stroke="#12142b" stroke-width="3"/><path d="M30 8.5v14" stroke="#12142b" stroke-width="2.5" stroke-dasharray="3 2.6"/></svg>
+    </div>
+  </section>
+
+  <section class="fecho papel" id="fecho" aria-labelledby="t8">
+    <div class="filme larga"><img src="img/fecho.jpg" width="1600" height="900" alt="O Wand aquecendo sozinho na praça vazia" loading="lazy" data-ta="alt:alt_fecho"><video muted playsinline loop preload="none" poster="img/fecho.jpg" data-src="video/fecho.mp4" aria-hidden="true" tabindex="-1"></video></div>
+    <h2 id="t8" class="conta" data-conta="todos">Faltam <b>10 folgados</b> na sua tela.</h2>
+    <div class="acoes-fim">
+      <a class="botao placa acao " href="https://3contratodos.com/v2/"><span data-t="jogar_agora">Jogar agora</span> <i aria-hidden="true"></i></a>
+      <a class="navegador" href="https://3contratodos.com/v2/" data-t="no_navegador">Jogar no navegador</a>
+      <p class="estado placa"><span class="breve"><small data-t="lojas">iPhone e Android</small><span data-t="em_breve">Em breve</span></span><span class="ja"><small data-t="lojas">iPhone e Android</small><span data-t="ja_tem">Já disponível</span></span></p>
+    </div>
+    <div class="qr">
+      <a href="https://apps.apple.com/app/id6761487568" data-loja="appstore"><img src="img/qr-appstore.svg" width="148" height="148" alt="" loading="lazy"><span>App Store</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.werdumfight.app" data-loja="play"><img src="img/qr-play.svg" width="148" height="148" alt="" loading="lazy"><span>Google Play</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img src="img/estudio.webp" width="200" height="231" alt="Cachorradas Estúdios" loading="lazy">
+  <p data-t="assina">Cachorradas Estúdios. Um pai e dois filhos.</p>
+  <nav class="links" data-ta="aria-label:links" aria-label="Links">
+    <a href="/privacy.html" data-t="priv">Privacidade</a>
+    <a href="mailto:cachorradasestudios@gmail.com" data-t="contato">Contato</a>
+    <a href="https://www.youtube.com/@CachorradasEstudios" rel="noopener">YouTube</a>
+  </nav>
+  <nav class="linguas" data-ta="aria-label:idioma" aria-label="Idioma">
+    <a href="?lang=pt" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="true">Português</a>
+    <a href="?lang=en" hreflang="en" lang="en" data-lang="en">English</a>
+    <a href="?lang=es" hreflang="es" lang="es" data-lang="es">Español</a>
+  </nav>
+</footer>
+
+<div class="manchete" aria-hidden="true" data-t="louco">Cachorro louco!</div>
+<p class="so-leitor" id="voz" aria-live="polite"></p>
+
+<script src="i18n.js?v=c5c086a4"></script>
+<script src="site.js?v=c5c086a4"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* 3 Contra Todos — campanha de lançamento. Valores copiados de docs/ancoras/tokens.css (fonte de verdade: docs/design.md).
+   Aqui só o que a divulgação usa, sem as regras de corpo do jogo (o site rola; o jogo não). Regras: docs/divulgacao.md. */
+@font-face { font-family: "Shrikhand"; src: url("fonts/shrikhand-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Anton"; src: url("fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: block; }
+
+:root {
+  --tinta: #12142b; --tinta-2: #262b5c; --tinta-sombra: #080914;
+  --papel: #fff3d6; --papel-2: #f0dcae; --branco: #fff;
+  --amarelo: #ffc61a; --vermelho: #e8321c; --vermelho-2: #a81b10; --fogo: #ff7a1a;
+  --verde: #1fa84a; --verde-2: #0e6b2e; --verde-luz: #b8f35a;
+  --werdum: #ffc61a; --dida: #2d9cff; --thor: #19d3c5;
+  --f-grito: "Shrikhand", "Anton", Impact, sans-serif;
+  --f-cartaz: "Anton", "Barlow Condensed", Impact, sans-serif;
+  --f-placa: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --torto-a: polygon(0 5%, 100% 0, 98.8% 100%, 1.2% 95%);
+  --torto-b: polygon(1.2% 0, 99% 4%, 100% 96%, 0 100%);
+  --torto-c: polygon(0 0, 99% 6%, 100% 100%, 1.5% 93%);
+  --estrela: polygon(50% 0, 59% 13%, 72% 4%, 75% 20%, 91% 16%, 87% 32%, 100% 38%, 90% 50%, 100% 62%, 87% 68%, 91% 84%, 75% 80%, 72% 96%, 59% 87%, 50% 100%, 41% 87%, 28% 96%, 25% 80%, 9% 84%, 13% 68%, 0 62%, 10% 50%, 0 38%, 13% 32%, 9% 16%, 25% 20%, 28% 4%, 41% 13%);
+  --c-soco: cubic-bezier(.2, 1.7, .35, 1); --c-assenta: cubic-bezier(.2, .8, .2, 1); --c-some: cubic-bezier(.6, 0, .9, .35);
+  /* fita zebrada do Seu Ademar: listras duras, nunca transição suave */
+  --zebra: repeating-linear-gradient(115deg, var(--amarelo) 0 calc(var(--u) * 9), var(--tinta) calc(var(--u) * 9) calc(var(--u) * 18));
+}
+*, *::before, *::after { box-sizing: border-box; }
+img { display: block; }
+
+/* placa: quadrilátero torto com borda de tinta e sombra de bloco (igual ao jogo) */
+.placa { --placa-fundo: var(--tinta); --placa-borda: var(--tinta); --placa-forma: var(--torto-a); position: relative; isolation: isolate; filter: drop-shadow(calc(var(--u) * 3) calc(var(--u) * 3) 0 var(--tinta-sombra)); }
+.placa::before, .placa::after { content: ""; position: absolute; z-index: -1; clip-path: var(--placa-forma); }
+.placa::before { inset: 0; background: var(--placa-borda); }
+.placa::after { inset: calc(var(--u) * 3); background: var(--placa-fundo); }
+
+/* etiqueta de estado: a ÚNICA coisa que muda entre "em breve" e "já disponível".
+   Mesmo lugar, mesma caixa, mesma largura mínima. Troca-se data-estado na raiz da peça. */
+.estado { --placa-forma: var(--torto-b); display: inline-grid; min-width: calc(var(--u) * 118); padding: calc(var(--u) * 6) calc(var(--u) * 12) calc(var(--u) * 5); text-align: center; rotate: -3deg;
+  font-family: var(--f-cartaz); font-size: calc(var(--u) * 17); line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+.estado > * { grid-area: 1 / 1; }
+.estado small { display: block; margin-bottom: calc(var(--u) * 2); font-family: var(--f-placa); font-weight: 800; font-size: calc(var(--u) * 13); letter-spacing: .1em; }
+[data-estado="breve"] .estado { --placa-fundo: var(--papel); color: var(--tinta); }
+[data-estado="ja"] .estado { --placa-fundo: var(--amarelo); color: var(--tinta); }
+[data-estado="breve"] .estado .ja, [data-estado="ja"] .estado .breve { visibility: hidden; }
+
+/* grito: Shrikhand amarelo, contorno de tinta, sombra de bloco, faixa atrás */
+.grito { position: relative; display: inline-block; font-family: var(--f-grito); font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.05; color: var(--amarelo);
+  -webkit-text-stroke: .16em var(--tinta); paint-order: stroke fill; text-shadow: calc(var(--u) * 5) calc(var(--u) * 5) 0 var(--tinta-sombra); }
