@@ -1,1 +1,0 @@
-import{t as e}from"./index-Bm3naNiv.js";var t=class extends e{async show(e){}async hide(e){}};export{t as SplashScreenWeb};
