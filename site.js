@@ -59,7 +59,7 @@
   const derruba = (l, pts) => {
     l.classList.add('foi'); naTela.delete(vigia(l)); ganha(pts); l.querySelector('.soco').setAttribute('aria-disabled', 'true'); pinta(); placares();
     const nome = l.querySelector('h3').textContent.replace(/\s+/g, ' ').trim();
-    voz.textContent = tr('disse_foi', { nome, v: num.textContent.slice(0, -1) }) + (louco ? ' ' + tr('louco') : '');
+    voz.textContent = tr('disse_foi', { nome, v: num.textContent.slice(0, -1) }) + (louco ? ' ' + tr('louco') : ''); colaGraus();
   };
   const bate = (l) => {
     if (l.classList.contains('foi')) return;
@@ -139,6 +139,46 @@
     if (vt.dataset.perto && carrega(vt)) { vt.preload = 'metadata'; vt.load(); }
   };
 
+  // ---------- Sem massagem: a faixa é o placar da visita. Cada folgado que foi pra casa vale um grau; o oitavo faz a coral ----------
+  const cinto = $('.cinto'), tarjaF = $('.tarja-f'), dito = $('#dito'), massagem = $('#massagem'), CORAL = 8, NOMES = { werdum: 'Werdum', dida: 'Dida', thor: 'Thor' };
+  let colados = 0, chegou = false, relogio = 0, festejou = false, panoAgora = 'werdum';
+  const parte = (k, n) => tr(k).split('|')[n];
+  /** n = folgados que já foram: 0 é a preta lisa, 1 a 6 são graus, 7 ainda é o sexto ("falta um"), 8 ou mais é a coral. */
+  const escreveFaixa = (n) => {
+    const coral = n >= CORAL, g = coral ? 7 : Math.min(6, n), antes = dito.textContent;
+    dito.textContent = parte('ditos', g); if (antes !== dito.textContent) reanima(dito, 'muda');
+    $('#grau').textContent = parte('graus', g);
+    $('#falta').textContent = coral ? '' : n === 0 ? tr('faixa_lisa') : n === CORAL - 1 ? tr('faixa_falta1') : tr('faixa_faltam', { m: CORAL - n });
+    cinto.classList.toggle('coral', coral); cinto.classList.toggle('falta-um', n === CORAL - 1);
+  };
+  const festa = () => {
+    if (festejou) return;
+    festejou = true; ganha(10); pinta(); voz.textContent = parte('ditos', 7); treme(40);
+    if (calmo.matches) return;
+    const cores = ['#ffc61a', '#e8321c', '#fff3d6', '#262b5c'], papel = document.createElement('div');
+    papel.className = 'papelada'; papel.style.top = cinto.offsetTop + 'px';
+    for (let i = 0; i < 26; i++) { const c = document.createElement('i'); c.style.cssText = `left:${8 + (i * 37) % 84}%;background:${cores[i % 4]};--dx:${((i * 53) % 160) - 80}px;--dy:${-60 - ((i * 71) % 120)}px;animation-delay:${(i % 5) * 30}ms`; papel.append(c); }
+    massagem.querySelector('.ringue').append(papel);
+  };
+  const colaGraus = () => {
+    if (!chegou || relogio) return;
+    const n = alvos.length - de_pe(alvos);
+    if (calmo.matches) colados = n; else if (colados < n) colados++;
+    while (tarjaF.children.length < Math.min(6, colados)) { const u = document.createElement('u'); if (!calmo.matches) u.className = 'nova'; tarjaF.append(u); }
+    escreveFaixa(colados); if (colados >= CORAL) festa();
+    if (colados < n) relogio = setTimeout(() => { relogio = 0; colaGraus(); }, 120);
+  };
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { chegou = true; o.disconnect(); colaGraus(); } }, { threshold: .3 }).observe(cinto);
+  const altFaixa = () => { massagem.querySelector('.filme img').alt = tr('alt_faixa', { quem: NOMES[panoAgora] }); };
+  const veste = (h) => {
+    if (h === panoAgora) return;
+    panoAgora = h; cinto.dataset.h = h; $$('[data-pano]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pano === h));
+    const caixa = massagem.querySelector('.filme'), v = caixa.querySelector('video');
+    caixa.querySelector('img').src = v.poster = `img/faixa-${h}.jpg`; zera(v, `video/faixa-${h}.mp4`); altFaixa(); treme(18);
+    if (!calmo.matches) { reanima(caixa, 'troca'); if (v.dataset.visivel && carrega(v)) passa(v); }
+  };
+  $$('[data-pano]').forEach((b) => b.addEventListener('click', () => veste(b.dataset.pano)));
+
   // ---------- aplica o idioma na página ----------
   const aplica = () => {
     raiz.lang = lingua === 'pt' ? 'pt-BR' : lingua;
@@ -151,7 +191,7 @@
     for (const [s, k] of [['meta[name=description]', 'descricao'], ['meta[property="og:title"]', 'titulo'], ['meta[property="og:description"]', 'descricao'], ['meta[name="twitter:title"]', 'titulo'], ['meta[name="twitter:description"]', 'descricao']]) $(s).content = tr(k);
     chefes.forEach(cartazDoIdioma); trailerDoIdioma();
     $$('.linguas a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.lang === lingua));
-    placares(); pinta();
+    placares(); escreveFaixa(colados); altFaixa(); pinta();
   };
   $$('.linguas a').forEach((a) => a.addEventListener('click', (ev) => {
     ev.preventDefault(); lingua = a.dataset.lang; const u = new URL(location.href); u.searchParams.set('lang', lingua); history.replaceState(null, '', u); aplica();

@@ -167,7 +167,7 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
-  .barra b { animation: none; } .luta.foi .boneco { animation: none; opacity: 0; } .louco .manchete { animation: none; }
+  .barra b { animation: none; } .luta.foi .boneco { animation: none; opacity: 0; } .louco .manchete { animation: none; } .falta-um .tarja-f { animation: none !important; }
   html { scroll-behavior: auto; }
 }
 
@@ -268,6 +268,51 @@ section.chefes { background: var(--tinta); }
 /* 6 · turma */
 .dupla-texto { max-width: 1180px; margin: 34px auto 0; display: grid; gap: 18px; font-size: 21px; line-height: 1.22; }
 .dupla-texto b { font-weight: 800; color: var(--vermelho); }
+
+/* 6b · Sem massagem: a faixa é o placar da visita (um grau por folgado que foi pra casa) */
+section.massagem { position: relative; background: var(--tinta); overflow: hidden; }
+.massagem .chamada { display: block; }
+.ringue { position: relative; max-width: 1180px; margin: 30px auto 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.massagem .filme { aspect-ratio: 16 / 9; border: 4px solid var(--papel); box-shadow: 6px 6px 0 var(--tinta-sombra); rotate: .6deg; }
+.massagem .filme.troca img { animation: assenta 200ms var(--c-soco); }
+/* pano na cor do lutador, faixa preta costurada, tarja vermelha com um risco por grau */
+.cinto { --f: 48px; --pano: var(--tinta-2); --risco: 9px; --vao: 6px; position: relative; height: calc(var(--f) + 40px); margin: 0 -40px; background: var(--pano); border-block: 2px solid var(--papel); rotate: -2deg; overflow: hidden; }
+.cinto[data-h="dida"], .panos [data-pano="dida"] { --pano: #f4efe2; } .cinto[data-h="thor"], .panos [data-pano="thor"] { --pano: #1d5fd0; }
+.cinto::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: var(--f); background: repeating-linear-gradient(0deg, transparent 0 5px, #2b2a35 5px 7px), #17161f; border-block: 2px solid var(--papel); }
+.tarja-f { position: absolute; top: 20px; height: calc(var(--f) - 4px); right: 76px; width: calc((var(--risco) + var(--vao)) * 6 + 30px); padding: 0 18px; display: flex; flex-direction: row-reverse; gap: var(--vao); background: var(--vermelho); }
+.tarja-f u { flex: none; width: var(--risco); background: var(--papel); }
+.tarja-f u.nova { animation: cola 200ms var(--c-soco) backwards; }
+@keyframes cola { from { transform: scale(2.2); opacity: 0; } 40% { opacity: 1; } }
+.blocos { position: absolute; left: 0; right: 0; top: 20px; height: calc(var(--f) - 4px); background: repeating-linear-gradient(90deg, var(--vermelho) 0 var(--f), #17161f var(--f) calc(var(--f) * 2)); clip-path: inset(0 0 0 100%); }
+.coral .blocos { clip-path: inset(0); transition: clip-path 320ms var(--c-assenta); }
+.falta-um .tarja-f { animation: ansiosa 700ms steps(1) infinite; }
+@keyframes ansiosa { 0%, 24%, 48%, 100% { transform: none; } 12%, 36% { transform: translate(3px, -1px); } }
+.massagem .fala { --placa-fundo: var(--papel); --placa-borda: var(--tinta-sombra); width: max-content; max-width: 100%; padding: 14px 20px 12px; font-family: var(--f-cartaz); font-weight: 400; font-size: 26px; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; color: var(--tinta); rotate: -1.5deg; }
+.massagem .fala.muda { animation: assenta 200ms var(--c-soco); }
+.ditado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: center; }
+.conta-faixa { min-height: 3.8em; font-size: 20px; line-height: 1.2; }
+.conta-faixa strong { display: block; font-family: var(--f-cartaz); font-weight: 400; font-size: 34px; line-height: 1.15; text-transform: uppercase; color: var(--amarelo); }
+.panos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.panos button { --pano: var(--tinta-2); display: grid; justify-items: center; align-content: start; gap: 8px; font-weight: 800; font-size: 16px; line-height: 1.1; text-align: center; }
+.panos i { position: relative; width: 100%; height: 48px; background: var(--papel); clip-path: var(--torto-a); }
+.panos i::before { content: ""; position: absolute; inset: 3px; background: linear-gradient(transparent 14px, var(--papel-2) 14px 15px, #0b0b12 15px 27px, var(--papel-2) 27px 28px, transparent 28px), var(--pano); clip-path: var(--torto-a); }
+/* vestida = borda de papel cheia e maior, como no vestiário do jogo; amarelo é só prêmio */
+.panos button:not([aria-pressed="true"]) i { background: var(--tinta-2); } .panos button:not([aria-pressed="true"]) span { opacity: .75; }
+.panos [aria-pressed="true"] i { scale: 1.06 1.12; }
+.panos button:active i { translate: 2px 2px; }
+.regras-m { display: grid; gap: 14px; font-size: 21px; line-height: 1.22; }
+.papelada { position: absolute; z-index: 2; left: 0; right: 0; height: 0; pointer-events: none; }
+.papelada i { position: absolute; width: 12px; height: 7px; animation: papelada 900ms var(--c-assenta) both; }
+@keyframes papelada { from { transform: none; } 40% { transform: translate(calc(var(--dx) * .7), var(--dy)) rotate(200deg); opacity: 1; } to { transform: translate(var(--dx), 260px) rotate(560deg); opacity: 0; } }
+@media (min-width: 900px) {
+  .ringue { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; row-gap: 44px; margin-top: 46px; }
+  .massagem .filme { grid-column: 2; grid-row: 1; } .massagem .ditado { grid-column: 1; grid-row: 1; gap: 24px; }
+  .cinto { --f: 64px; --risco: 12px; --vao: 8px; grid-column: 1 / -1; margin: 0 -50vw; }
+  .tarja-f { right: calc(50vw + 80px); }
+  .massagem .fala { font-size: 34px; } .conta-faixa { font-size: 24px; } .conta-faixa strong { font-size: 46px; }
+  .panos button { font-size: 17px; }
+  .regras-m { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 60px; font-size: 24px; }
+}
 
 /* 7 · o ingresso de papel */
 section.entrada { background: var(--tinta); }
